@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from typing import Optional
 
 import sqlalchemy as sa  # The sqlalchemy module includes general purpose database functions and classes such as types and query building helpers,
