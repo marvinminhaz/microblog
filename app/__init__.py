@@ -1,8 +1,12 @@
 from flask import Flask
 
-# Creating an application object as an instance of class Flask imported from flask package.
-app = Flask(__name__) # flask uses the location of the application passed here as a starting point when it needs to load resources such as template files.
+from config import Config
 
+# Creating an application object as an instance of class Flask imported from flask package.
+app = Flask(
+    __name__
+)  # flask uses the location of the application passed here as a starting point when it needs to load resources such as template files.
+app.config.from_object(Config)
 # The application then imports the routes module.
 from app import routes
 
