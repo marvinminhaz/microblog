@@ -4,8 +4,11 @@
 
 # app package -> app directory having __init__.py & app is a class defined in the __init__.py file.
 from flask import flash, redirect, render_template
-
-from app import app
+from flask_login import current_user, login_required, login_user, logout_user
+from flask_login.utils import url_for
+import sqlalchemy as sa
+from app import app, db
+from app.models import User
 from app.forms import LoginForm
 
 
@@ -15,6 +18,7 @@ from app.forms import LoginForm
 # When a web browser requests either of these two urls, flask is going to invoke this function and pass its return value back to the browser.
 @app.route("/")
 @app.route("/index")
+# @login_required
 def index():
     user = {"username": "Marvin"}
     posts = [
@@ -28,12 +32,24 @@ def index():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    # Return to index if user already logged in
+    if current_user.is_authenticated: # current user provided by models.load_user()
+        return redirect(url_for('index'))
     form = LoginForm()
     if form.validate_on_submit():
-        flash(
-            "Login requested for user {}, remember_me={}".format(
-                form.username.data, form.remember_me.data
-            )
+        user = db.session.scalar(
+            sa.select(User).where(User.username == form.username.data)
         )
-        return redirect("/index")
+        if user is None or not user.check_password(form.password.data):
+            flash('Invalid username or password')
+            return redirect(url_for('login'))
+        login_user(user, remember=form.remember_me.data)
+        return redirect(url_for('index'))
     return render_template("login.html", title="Sign In", form=form)
+
+
+# LOGGING OUT
+@app.route('/logout')
+def logout():
+    logout_user()
+    return redirect(url_for('index'))

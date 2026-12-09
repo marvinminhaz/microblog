@@ -22,3 +22,4 @@ from app import models, routes
 # Also the routes module is imported at the bottom, not the top, to avoid circular imports.
 
 login = LoginManager(app)
+login.login_view = 'login'
