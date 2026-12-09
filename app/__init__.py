@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
 
 from config import Config
 
@@ -19,3 +20,5 @@ from app import models, routes
 
 # the app package is defined by the app directory and __init__.py script, and it referred to in the above statement.
 # Also the routes module is imported at the bottom, not the top, to avoid circular imports.
+
+login = LoginManager(app)
