@@ -1,9 +1,11 @@
+# --- HANDLES DATABASE CONNECTION AND QUERIES ---
+
 from datetime import datetime, timezone
 from typing import Optional
 
-from flask_login import UserMixin, login_user
 import sqlalchemy as sa  # The sqlalchemy module includes general purpose database functions and classes such as types and query building helpers,
 import sqlalchemy.orm as so  # while sqlalchemy.orm provides the support for using models
+from flask_login import UserMixin, login_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app import db, login  # db = SQLAlchemy(app) in init
@@ -25,6 +27,7 @@ class User(UserMixin, db.Model):
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
 
 class Post(db.Model):
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
